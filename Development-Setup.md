@@ -210,14 +210,55 @@ You should see:
 - App launches and connects to Metro at `localhost:8081`
 - Metro serves JavaScript bundle to the app
 
-#### Port Forwarding (Wireless/USB Debugging)
+#### Port Forwarding (USB Debugging) - REQUIRED
 
-If using USB debugging and app can't reach Metro:
+**IMPORTANT:** When connecting phone via USB, you **MUST** run this command every time:
 
 ```bash
 # Forward port 8081 from device to computer
 adb reverse tcp:8081 tcp:8081
 ```
+
+**Why:** USB-connected Android devices don't automatically forward localhost ports. Without this command:
+- Metro runs on computer at `localhost:8081`
+- Device tries to connect to `localhost:8081` on **itself** (not computer)
+- Result: "Unable to load script" error
+
+**When to run:**
+- ✅ Every time you connect phone via USB
+- ✅ After unplugging and re-plugging USB cable
+- ✅ After restarting adb (`adb kill-server` / `adb start-server`)
+- ✅ If you see "Metro server not found" errors
+
+**Verify it's working:**
+```bash
+# Should show the port forwarding
+adb reverse --list
+# Expected output:
+# tcp:8081 tcp:8081
+```
+
+**Alternative - Skip Port Forwarding (Wireless Metro):**
+
+If you don't want to run `adb reverse` every time:
+
+1. Find your computer's IP address:
+   ```bash
+   # Windows
+   ipconfig
+   # Look for "Wireless LAN adapter Wi-Fi" → "IPv4 Address"
+
+   # Mac/Linux
+   ifconfig | grep inet
+   ```
+
+2. In the mobile app:
+   - Shake device to open Dev Menu
+   - Settings → Debug server host & port
+   - Enter: `192.168.x.x:8081` (your computer's IP)
+   - Reload app
+
+3. **Requirement:** Phone and computer must be on same WiFi network
 
 For wireless debugging, ensure device and computer are on same network.
 
@@ -442,6 +483,57 @@ npm run android -- --reset-cache
 
 3. **Check firewall:**
    - Allow incoming connections on port 8081
+
+---
+
+### Device Pairing Connection Issues
+
+**Error:** "Failed to connect to Desktop" when scanning QR code
+
+**This is for Zelara Desktop ↔ Mobile device linking (port 8765), NOT Metro bundler (port 8081).**
+
+**Checklist:**
+
+1. **Desktop WebSocket server running:**
+   ```bash
+   # Check if port 8765 is listening
+   netstat -an | findstr :8765
+   # Expected: TCP    [IP]:8765    LISTENING
+   ```
+   - If not listening: Open Zelara Desktop app → Click "Generate QR Code"
+
+2. **Windows Firewall rule created:**
+   ```powershell
+   # Run as Administrator
+   cd C:\Users\[YourUsername]\Documents\core\apps\desktop\scripts
+   .\setup-firewall.ps1
+   ```
+   - This allows inbound connections on port 8765
+
+3. **Both devices on same WiFi network:**
+   ```bash
+   # On Desktop (Windows)
+   ipconfig
+   # Note "Wireless LAN adapter Wi-Fi" → IPv4 Address (e.g., 172.25.99.241)
+   ```
+   - Mobile WiFi settings: Check connected network name
+   - **Must match** Desktop's network (same SSID)
+   - Mobile IP should be in same subnet (e.g., 172.25.x.x)
+
+4. **Guest network / AP isolation:**
+   - Some routers isolate devices on guest networks
+   - Try connecting to main WiFi network instead
+   - Or use Mobile Hotspot workaround (see below)
+
+**Quick Test - Mobile Hotspot:**
+
+If unable to get both on same network:
+1. Mobile: Enable Personal Hotspot
+2. Desktop: Connect to Mobile's hotspot WiFi
+3. Desktop: Open Zelara → Generate new QR code (new IP from hotspot)
+4. Mobile: Scan QR code → Should work!
+
+**Detailed Troubleshooting:** See [Desktop DEVICE-PAIRING-TROUBLESHOOTING.md](../../desktop/DEVICE-PAIRING-TROUBLESHOOTING.md)
 
 ---
 
