@@ -46,3 +46,14 @@ Welcome to the technical documentation for Zelara's mobile application.
 
 - [Main README](../README.md) - Project overview and quick start
 - [Back to Core Repo](../../../README.md) - Zelara core repository
+
+---
+
+## Core Wiki Reference
+
+The main technical documentation lives in the **[Zelara Core Wiki](../../../wikis/Home)**. Key pages relevant to the mobile app:
+
+- **[Device Linking Architecture](../../../wikis/Device-Linking)** — Protocol design, QR pairing spec, task offloading
+- **[Device Linking — Production Testing](../../../wikis/Device-Linking-Production-Testing)** — v0.1.2-test: production bugs found & fixed (multi-IP QR, IP fallback logic, release build guide)
+- **[Architecture](../../../wikis/Architecture)** — System-wide design decisions
+- **[Technology Stack](../../../wikis/Technology-Stack)** — Framework and language decisions
