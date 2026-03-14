@@ -32,6 +32,15 @@ Welcome to the technical documentation for Zelara's mobile application.
 - **Navigation:** React Navigation (Native Stack)
 - **State Management:** React Context + @zelara packages
 - **Storage:** AsyncStorage (local-first)
+- **BLE Scanning:** `react-native-ble-plx` — background scan for Zelara Desktop BLE advertisements
+
+### Key Services (`src/services/`)
+
+| Service | Purpose |
+|---------|---------|
+| `DeviceLinkingService.ts` | WebSocket client, TLS, reconnect with backoff, handshake |
+| `BLEDiscoveryService.ts` | BLE scan for Zelara Desktop; auto-connects via WSS on discovery |
+| `ProgressService.ts` | AsyncStorage points/unlock persistence |
 
 ### Build Configuration
 
@@ -54,6 +63,6 @@ Welcome to the technical documentation for Zelara's mobile application.
 The main technical documentation lives in the **[Zelara Core Wiki](../../../wikis/Home)**. Key pages relevant to the mobile app:
 
 - **[Device Linking Architecture](../../../wikis/Device-Linking)** — Protocol design, QR pairing spec, task offloading
-- **[Device Linking — Production Testing](../../../wikis/Device-Linking-Production-Testing)** — v0.1.2-test: production bugs found & fixed (multi-IP QR, IP fallback logic, release build guide)
+- **[Device Linking — Production Testing](../../../wikis/Device-Linking-Production-Testing)** — v0.1.2-test through v0.5.0-test: production bugs found & fixed (multi-IP QR, IP fallback, TLS, BLE auto-discovery)
 - **[Architecture](../../../wikis/Architecture)** — System-wide design decisions
 - **[Technology Stack](../../../wikis/Technology-Stack)** — Framework and language decisions
